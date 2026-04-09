@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZakatCare — Kalkulator Zakat Modern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4L35 12V28L20 36L5 28V12L20 4Z" fill="url(#hexGrad)" opacity="0.15"/>
+            <path d="M20 4L35 12V28L20 36L5 28V12L20 4Z" stroke="url(#hexGrad)" stroke-width="1.5"/>
+            <path d="M20 10C14.477 10 10 14.477 10 20s4.477 10 10 10 10-4.477 10-10S25.523 10 20 10z" fill="url(#hexGrad)" opacity="0.2"/>
+            <text x="20" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="url(#hexGrad)" font-family="Plus Jakarta Sans">ز</text>
+            <defs>
+              <linearGradient id="hexGrad" x1="5" y1="4" x2="35" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#16a34a"/>
+                <stop offset="1" stop-color="#C8A951"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">ZakatCare</span>
+          <span class="logo-tagline" id="taglineText">Kalkulator Zakat Modern</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="lang-btn" id="langBtn" title="Switch Language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="langLabel">EN</span>
+        </button>
+        <button class="history-btn" id="historyBtn" title="Riwayat Perhitungan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="12" y1="12" x2="15" y2="14"/>
+          </svg>
+          <span data-i18n="history">Riwayat</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span data-i18n="hero_badge">Hitung Zakat dengan Mudah & Akurat</span>
+      </div>
+      <h1 class="hero-title" data-i18n="hero_title">Kalkulator Zakat<br/><span class="gold-text">Modern & Terpercaya</span></h1>
+      <p class="hero-desc" data-i18n="hero_desc">Tunaikan kewajiban zakat Anda dengan perhitungan yang tepat, mudah dipahami, dan sesuai syariat Islam.</p>
+    </div>
+  </section>
+
+  <!-- NAV TABS -->
+  <nav class="calc-nav" id="calcNav">
+    <div class="calc-nav-inner">
+      <button class="nav-tab active" data-tab="fitrah">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-i18n="tab_fitrah">Fitrah</span>
+      </button>
+      <button class="nav-tab" data-tab="mal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span data-i18n="tab_mal">Mal</span>
+      </button>
+      <button class="nav-tab" data-tab="penghasilan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span data-i18n="tab_income">Penghasilan</span>
+      </button>
+      <button class="nav-tab" data-tab="emas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span data-i18n="tab_gold">Emas & Perak</span>
+      </button>
+      <button class="nav-tab" data-tab="perniagaan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span data-i18n="tab_trade">Perniagaan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- CALCULATOR SECTIONS -->
+  <main class="main-content">
+
+    <!-- ZAKAT FITRAH -->
+    <section class="calc-section active" id="fitrah">
+      <div class="section-layout">
+        <div class="form-panel">
+          <div class="panel-header">
+            <div class="panel-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="fitrah_title">Zakat Fitrah</h2>
+              <p class="panel-subtitle" data-i18n="fitrah_subtitle">Ditunaikan di bulan Ramadan sebelum sholat Idul Fitri</p>
+            </div>
+            <div class="tooltip-wrap">
+              <button class="tooltip-btn">?</button>
+              <div class="tooltip-box" data-i18n="fitrah_tip">Zakat fitrah wajib bagi setiap Muslim yang mampu. Besarnya 1 sha' atau sekitar 2,5–3 kg beras per jiwa.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="members_label">Jumlah Anggota Keluarga</label>
+            <div class="input-wrap">
+              <input type="number" id="fitrahMembers" min="1" value="4" placeholder="4" />
+              <span class="input-unit" data-i18n="unit_jiwa">jiwa</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="method_label">Pilihan Pembayaran</label>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="fitrahType" value="beras" checked />
+                <span class="radio-content">
+                  <span class="radio-icon">🌾</span>
+                  <span data-i18n="rice_label">Beras (kg)</span>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="fitrahType" value="uang" />
+                <span class="radio-content">
+                  <span class="radio-icon">💵</span>
+                  <span data-i18n="money_label">Uang (Rp)</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" id="riceKgGroup">
+            <label data-i18n="rice_per_person">Berat Beras per Jiwa (kg)</label>
+            <div class="input-wrap">
+              <input type="number" id="fitrahKgPerPerson" step="0.1" min="2.5" value="2.5" />
+              <span class="input-unit">kg</span>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="riceMoneyGroup">
+            <label data-i18n="rice_price">Harga Beras per kg</label>
+            <div class="input-wrap rp">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="fitrahRicePrice" value="15.000" placeholder="15.000" data-raw="15000" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcFitrah()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="14" y2="14"/></svg>
+            <span data-i18n="calc_btn">Hitung Zakat</span>
+          </button>
+        </div>
+
+        <div class="result-panel" id="fitrahResult" style="display:none">
+          <div class="result-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="result_title">Hasil Perhitungan</span>
+          </div>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label" data-i18n="total_members">Total Jiwa</span>
+              <span class="result-value" id="fitrahMembersOut">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" id="fitrahRiceLabel">Total Beras</span>
+              <span class="result-value" id="fitrahRiceOut">—</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label" data-i18n="total_zakat">Total Zakat</span>
+              <span class="result-value gold" id="fitrahTotalOut">—</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="action-btn save" onclick="saveResult('fitrah')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span data-i18n="save_btn">Simpan</span>
+            </button>
+            <button class="action-btn print" onclick="printResult('fitrah')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span data-i18n="print_btn">Print/PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZAKAT MAL -->
+    <section class="calc-section" id="mal">
+      <div class="section-layout">
+        <div class="form-panel">
+          <div class="panel-header">
+            <div class="panel-icon gold">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="mal_title">Zakat Mal (Harta)</h2>
+              <p class="panel-subtitle" data-i18n="mal_subtitle">Zakat atas harta yang telah mencapai nisab dan haul</p>
+            </div>
+            <div class="tooltip-wrap">
+              <button class="tooltip-btn">?</button>
+              <div class="tooltip-box" data-i18n="mal_tip">Nisab zakat mal setara 85 gram emas. Haul adalah kepemilikan selama 1 tahun. Tarif zakat 2,5% dari total harta bersih.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="savings_label">Tabungan & Kas</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="malSavings" placeholder="0" value="" data-raw="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="gold_gram_label">Emas (gram)</label>
+              <div class="input-wrap">
+                <input type="number" id="malGold" placeholder="0" value="" min="0" step="0.1" />
+                <span class="input-unit">gr</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="silver_gram_label">Perak (gram)</label>
+              <div class="input-wrap">
+                <input type="number" id="malSilver" placeholder="0" value="" min="0" step="0.1" />
+                <span class="input-unit">gr</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="property_label">Properti/Investasi (opsional)</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="malProperty" placeholder="0" value="" data-raw="0" />
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="gold_price_label">Harga Emas/gram (Rp)</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="malGoldPrice" placeholder="1.000.000" value="1.000.000" data-raw="1000000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="debt_label">Hutang</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="malDebt" placeholder="0" value="" data-raw="0" />
+              </div>
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcMal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="14" y2="14"/></svg>
+            <span data-i18n="calc_btn">Hitung Zakat</span>
+          </button>
+        </div>
+
+        <div class="result-panel" id="malResult" style="display:none">
+          <div class="result-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="result_title">Hasil Perhitungan</span>
+          </div>
+          <div class="nisab-bar-wrap">
+            <div class="nisab-labels">
+              <span data-i18n="nisab_progress">Progress ke Nisab</span>
+              <span id="malNisabPct">0%</span>
+            </div>
+            <div class="nisab-bar"><div class="nisab-fill" id="malNisabBar" style="width:0%"></div></div>
+            <div class="nisab-status" id="malNisabStatus"></div>
+          </div>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label" data-i18n="total_assets">Total Harta</span>
+              <span class="result-value" id="malTotalAssets">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="nisab_value">Nilai Nisab (85gr emas)</span>
+              <span class="result-value" id="malNisabVal">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="net_assets">Harta Bersih</span>
+              <span class="result-value" id="malNetAssets">—</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label" data-i18n="total_zakat">Total Zakat (2.5%)</span>
+              <span class="result-value gold" id="malTotalOut">—</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="action-btn save" onclick="saveResult('mal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span data-i18n="save_btn">Simpan</span></button>
+            <button class="action-btn print" onclick="printResult('mal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="print_btn">Print/PDF</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZAKAT PENGHASILAN -->
+    <section class="calc-section" id="penghasilan">
+      <div class="section-layout">
+        <div class="form-panel">
+          <div class="panel-header">
+            <div class="panel-icon emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="income_title">Zakat Penghasilan</h2>
+              <p class="panel-subtitle" data-i18n="income_subtitle">Zakat atas gaji, upah, dan pendapatan profesi</p>
+            </div>
+            <div class="tooltip-wrap">
+              <button class="tooltip-btn">?</button>
+              <div class="tooltip-box" data-i18n="income_tip">Nisab zakat penghasilan = 520 kg beras atau setara nilainya. Tarif 2,5% dari penghasilan bersih setelah pengeluaran pokok.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="monthly_income">Gaji / Penghasilan Bulanan</label>
+            <div class="input-wrap rp">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="incomeSalary" placeholder="5.000.000" value="" data-raw="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="other_income">Penghasilan Lain-lain (bonus, dll)</label>
+            <div class="input-wrap rp">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="incomeOther" placeholder="0" value="" data-raw="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="basic_expense">Pengeluaran Pokok Bulanan</label>
+            <div class="input-wrap rp">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="incomeExpense" placeholder="2.000.000" value="" data-raw="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="rice_price_nisab">Harga Beras per kg (untuk nisab)</label>
+            <div class="input-wrap rp">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="incomeRicePrice" placeholder="15.000" value="15.000" data-raw="15000" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcIncome()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="14" y2="14"/></svg>
+            <span data-i18n="calc_btn">Hitung Zakat</span>
+          </button>
+        </div>
+
+        <div class="result-panel" id="incomeResult" style="display:none">
+          <div class="result-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="result_title">Hasil Perhitungan</span>
+          </div>
+          <div class="nisab-bar-wrap">
+            <div class="nisab-labels">
+              <span data-i18n="nisab_progress">Progress ke Nisab</span>
+              <span id="incomeNisabPct">0%</span>
+            </div>
+            <div class="nisab-bar"><div class="nisab-fill" id="incomeNisabBar" style="width:0%"></div></div>
+            <div class="nisab-status" id="incomeNisabStatus"></div>
+          </div>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label" data-i18n="gross_income">Total Penghasilan</span>
+              <span class="result-value" id="incomeTotalIn">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="net_income">Penghasilan Bersih</span>
+              <span class="result-value" id="incomeNet">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="nisab_month">Nisab per Bulan</span>
+              <span class="result-value" id="incomeNisabVal">—</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label" data-i18n="total_zakat">Zakat (2.5%)</span>
+              <span class="result-value gold" id="incomeTotalOut">—</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="action-btn save" onclick="saveResult('penghasilan')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span data-i18n="save_btn">Simpan</span></button>
+            <button class="action-btn print" onclick="printResult('penghasilan')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="print_btn">Print/PDF</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZAKAT EMAS & PERAK -->
+    <section class="calc-section" id="emas">
+      <div class="section-layout">
+        <div class="form-panel">
+          <div class="panel-header">
+            <div class="panel-icon amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="gold_title">Zakat Emas & Perak</h2>
+              <p class="panel-subtitle" data-i18n="gold_subtitle">Nisab emas 85gr, nisab perak 595gr</p>
+            </div>
+            <div class="tooltip-wrap">
+              <button class="tooltip-btn">?</button>
+              <div class="tooltip-box" data-i18n="gold_tip">Nisab emas = 85 gram. Nisab perak = 595 gram. Zakat yang dikeluarkan 2,5% dari total nilai setelah mencapai nisab dan haul 1 tahun.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="gold_owned">Emas yang Dimiliki (gram)</label>
+              <div class="input-wrap">
+                <input type="number" id="goldGram" placeholder="0" value="" min="0" step="0.1" />
+                <span class="input-unit">gr</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="gold_price_per_gram">Harga Emas per gram</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="goldPrice" placeholder="1.000.000" value="1.000.000" data-raw="1000000" />
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="silver_owned">Perak yang Dimiliki (gram)</label>
+              <div class="input-wrap">
+                <input type="number" id="silverGram" placeholder="0" value="" min="0" step="0.1" />
+                <span class="input-unit">gr</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="silver_price_per_gram">Harga Perak per gram</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="silverPrice" placeholder="11.000" value="11.000" data-raw="11000" />
+              </div>
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcGold()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="14" y2="14"/></svg>
+            <span data-i18n="calc_btn">Hitung Zakat</span>
+          </button>
+        </div>
+
+        <div class="result-panel" id="emasResult" style="display:none">
+          <div class="result-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="result_title">Hasil Perhitungan</span>
+          </div>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label" data-i18n="gold_value">Nilai Emas</span>
+              <span class="result-value" id="goldValueOut">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="silver_value">Nilai Perak</span>
+              <span class="result-value" id="silverValueOut">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="gold_nisab_status">Status Nisab Emas</span>
+              <span class="result-value" id="goldNisabStatus">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="silver_nisab_status">Status Nisab Perak</span>
+              <span class="result-value" id="silverNisabStatus">—</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label" data-i18n="zakat_gold">Zakat Emas (2.5%)</span>
+              <span class="result-value gold" id="goldZakatOut">—</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label" data-i18n="zakat_silver">Zakat Perak (2.5%)</span>
+              <span class="result-value gold" id="silverZakatOut">—</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="action-btn save" onclick="saveResult('emas')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span data-i18n="save_btn">Simpan</span></button>
+            <button class="action-btn print" onclick="printResult('emas')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="print_btn">Print/PDF</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZAKAT PERNIAGAAN -->
+    <section class="calc-section" id="perniagaan">
+      <div class="section-layout">
+        <div class="form-panel">
+          <div class="panel-header">
+            <div class="panel-icon teal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="trade_title">Zakat Perniagaan</h2>
+              <p class="panel-subtitle" data-i18n="trade_subtitle">Zakat atas usaha dagang dan perniagaan</p>
+            </div>
+            <div class="tooltip-wrap">
+              <button class="tooltip-btn">?</button>
+              <div class="tooltip-box" data-i18n="trade_tip">Zakat perniagaan dihitung dari modal + keuntungan - hutang dagang. Nisab setara 85 gram emas. Tarif 2,5%.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="capital_label">Modal Usaha</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="tradeCapital" placeholder="100.000.000" value="" data-raw="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="profit_label">Keuntungan</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="tradeProfit" placeholder="0" value="" data-raw="0" />
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="stock_label">Nilai Stok Barang</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="tradeStock" placeholder="0" value="" data-raw="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="trade_debt_label">Hutang Dagang</label>
+              <div class="input-wrap rp">
+                <span class="input-prefix">Rp</span>
+                <input type="text" id="tradeDebt" placeholder="0" value="" data-raw="0" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="gold_price_label">Harga Emas/gram (untuk nisab)</label>
+            <div class="input-wrap rp">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="tradeGoldPrice" placeholder="1.000.000" value="1.000.000" data-raw="1000000" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcTrade()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="14" y2="14"/></svg>
+            <span data-i18n="calc_btn">Hitung Zakat</span>
+          </button>
+        </div>
+
+        <div class="result-panel" id="perniagaanResult" style="display:none">
+          <div class="result-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="result_title">Hasil Perhitungan</span>
+          </div>
+          <div class="nisab-bar-wrap">
+            <div class="nisab-labels">
+              <span data-i18n="nisab_progress">Progress ke Nisab</span>
+              <span id="tradeNisabPct">0%</span>
+            </div>
+            <div class="nisab-bar"><div class="nisab-fill" id="tradeNisabBar" style="width:0%"></div></div>
+            <div class="nisab-status" id="tradeNisabStatus"></div>
+          </div>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label" data-i18n="total_assets_trade">Total Aset Dagang</span>
+              <span class="result-value" id="tradeTotalAssets">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="nisab_value">Nilai Nisab</span>
+              <span class="result-value" id="tradeNisabVal">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="net_trade">Harta Perniagaan Bersih</span>
+              <span class="result-value" id="tradeNet">—</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label" data-i18n="total_zakat">Zakat (2.5%)</span>
+              <span class="result-value gold" id="tradeTotalOut">—</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="action-btn save" onclick="saveResult('perniagaan')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span data-i18n="save_btn">Simpan</span></button>
+            <button class="action-btn print" onclick="printResult('perniagaan')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="print_btn">Print/PDF</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HISTORY MODAL -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="history_title">Riwayat Perhitungan</h3>
+        <button class="modal-close" onclick="closeHistory()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="historyList"></div>
+      <div class="modal-footer">
+        <button class="action-btn danger" onclick="clearHistory()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <span data-i18n="clear_history">Hapus Semua</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
